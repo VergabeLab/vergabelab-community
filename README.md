@@ -1,7 +1,7 @@
 ---
 title: "VergabeLab Community"
-version: "0.3.0"
-last_reviewed: "2026-06-17"
+version: "0.4.0"
+last_reviewed: "2026-06-18"
 status: "initial"
 language: "de-DE"
 type: "root-readme"
@@ -33,7 +33,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 Dieses Repository sammelt **offene KI-Bausteine für das öffentliche Beschaffungswesen** – insbesondere Systemprompts und Konfigurationstexte, fachliche Wissensbausteine, Templates, Leitfäden sowie plattformneutrale Testakten und Evaluationsmaterialien. Die Bausteine können unter anderem in **ChatGPT Custom GPTs**, **Claude Projects und Skills** sowie anderen LLM-basierten Assistenzsystemen eingesetzt werden.
 
-Inhaltlich reicht das Repository von der **Markterkundung** über **Leistungsbeschreibungen** bis hin zu **Vertragsgestaltung**, **Wertung**, **Dokumentation** und **Qualitätssicherung KI-gestützter Arbeitsabläufe**.
+Aktuell konzentriert sich das Repository auf **Markterkundungen** und **Leistungsbeschreibungen bei IT-Beschaffungen**. Weitere Bereiche wie Vertragsgestaltung, Wertung, Dokumentation und modulübergreifende Qualitätssicherung sind perspektivisch vorgesehen.
 
 Ziel von VergabeLab Community ist es, **Erfahrungswissen aus der Praxis** in nachvollziehbare und wiederverwendbare Bausteine zu überführen und Vergabestellen bei der **sicheren und verantwortungsvollen Nutzung von KI** in Vergabeprozessen zu unterstützen.
 
@@ -61,6 +61,13 @@ Der Fokus liegt ausdrücklich auf **Unterstützung**, nicht auf der Vollautomati
 
 Beispiele für Bausteine, die hier nach und nach entstehen:
 
+### Aktueller Modulstand
+
+| Modul | Enthaltene Bausteine | Teststatus |
+|---|---|---|
+| Markterkundung bei IT-Beschaffungen | Systemprompt, Wissensbausteine, Template und Testakte `M-IT-01` | Ein dokumentierter explorativer Testlauf; wegen aktivierter Websuche als methodisch begrenzt gekennzeichnet |
+| Leistungsbeschreibung bei IT-Beschaffungen | Systemprompt, Vorlage und Fortsetzungs-Testakte `LB-IT-01` | Testakte vollständig angelegt; noch kein dokumentierter Ergebnislauf |
+
 - **Markterkundung**  
   Systemprompts/Hinweistexte, mit denen KI-Assistenten strukturiert
   - Markterkundungen begleiten,
@@ -74,7 +81,7 @@ Beispiele für Bausteine, die hier nach und nach entstehen:
   - Varianten- und Losbildung sauber abzubilden,
   - typische No-Gos (unzulässige Produkt-/Herstellervorgaben etc.) zu vermeiden.
 
-- **Angebotswertung & Dokumentation**  
+- **Angebotswertung & Dokumentation (perspektivisch)**
   Hilfen zur
   - Strukturierung von Zuschlagskriterien,
   - Dokumentation der Wertungsschritte,
@@ -103,7 +110,7 @@ eingebunden werden können.
   * Scoring Rubrics und Auswertungshinweise,
   * Ergebnisordner für dokumentierte Testläufe.
 
-  Der erste vollständige Evaluationsfall ist die [Testakte M-IT-01 zur Markterkundung bei einer IT-Beschaffung](/evals/markterkundung/it-beschaffung/M-IT-01/).
+  Die [Testakte M-IT-01 zur Markterkundung bei einer IT-Beschaffung](/evals/markterkundung/it-beschaffung/M-IT-01/) besitzt einen dokumentierten explorativen Testlauf, der wegen aktivierter Websuche ausdrücklich als methodisch begrenzt gekennzeichnet ist. Die [Fortsetzungs-Testakte LB-IT-01 zur Leistungsbeschreibung bei einer IT-Beschaffung](/evals/leistungsbeschreibung/it-beschaffung/LB-IT-01/) ist vollständig angelegt; für sie liegt im aktuellen Stand noch kein dokumentierter Ergebnislauf vor.
 
 
 - **Software-Tools, Skripte und Automatisierung (perspektivisch)**  
@@ -215,14 +222,18 @@ Software- und Tooling-Bestandteile werden, sobald sie hinzukommen, getrennt von 
 
 > Markdown-Dateien sollen grundsätzlich mit YAML-Frontmatter und einem SPDX-Kommentar versehen werden. Dadurch bleiben Lizenzzuordnung, Rechtekette, fachliche Einordnung und Verwendungszweck auch bei Kopie oder Weitergabe nachvollziehbar.
 
-Die derzeitige Struktur stellt sich vereinfacht wie folgt dar:
+Die derzeitige Struktur stellt sich auszugsweise und vereinfacht wie folgt dar:
 
 ```text
 /
 ├─ prompts/
-│  └─ markterkundung/
+│  ├─ markterkundung/
+│  │  └─ it-beschaffung/
+│  │     ├─ 01_hinweistext_systemprompt_markterkundung_chatgpt_customgpt_de.md
+│  │     └─ README.md
+│  └─ leistungsbeschreibung/
 │     └─ it-beschaffung/
-│        ├─ 01_hinweistext_systemprompt_markterkundung_chatgpt_customgpt_de.md
+│        ├─ 01_hinweistext_systemprompt_leistungsbeschreibung_it_de.md
 │        └─ README.md
 │
 ├─ wissen/
@@ -232,9 +243,13 @@ Die derzeitige Struktur stellt sich vereinfacht wie folgt dar:
 │  └─ README.md
 │
 ├─ templates/
-│  └─ markterkundung/
+│  ├─ markterkundung/
+│  │  └─ it-beschaffung/
+│  │     └─ 01_anschreiben_und_fragenkatalog_de.md
+│  └─ leistungsbeschreibung/
 │     └─ it-beschaffung/
-│        └─ 01_anschreiben_und_fragenkatalog_de.md
+│        ├─ 01_vorlage_leistungsbeschreibung_it_de.md
+│        └─ README.md
 │
 ├─ guides/
 │  ├─ 00_github_basics_de.md
@@ -242,17 +257,31 @@ Die derzeitige Struktur stellt sich vereinfacht wie folgt dar:
 │  └─ ...
 │
 ├─ evals/
-│  └─ markterkundung/
+│  ├─ markterkundung/
+│  │  └─ it-beschaffung/
+│  │     └─ M-IT-01/
+│  │        ├─ README.md
+│  │        ├─ input/
+│  │        │  └─ Aktenstücke 01–09
+│  │        ├─ prompts/
+│  │        │  └─ Testprompts 01–05
+│  │        ├─ expected/
+│  │        │  └─ Aktenstücke 10–13
+│  │        └─ results/
+│  │           ├─ _result_template.md
+│  │           └─ lauf-001_custom-gpt-api_markterkundung_v0-1_test-1_web-on.md
+│  └─ leistungsbeschreibung/
 │     └─ it-beschaffung/
-│        └─ M-IT-01/
+│        └─ LB-IT-01/
 │           ├─ README.md
 │           ├─ input/
-│           │  └─ Aktenstücke 01–09
+│           │  └─ Aktenstücke 01–03
 │           ├─ prompts/
-│           │  └─ Testprompts 01–05
+│           │  └─ Testprompts 01–02
 │           ├─ expected/
-│           │  └─ Aktenstücke 10–13
+│           │  └─ Aktenstücke 10–12
 │           └─ results/
+│              └─ _result_template.md
 │
 ├─ LICENSES/
 │  ├─ CC-BY-4.0.txt
